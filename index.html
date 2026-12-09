@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="A calm, local-first place to capture and connect your thoughts.">
+  <title>Mindgarden — your second brain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Mindgarden home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>mindgarden</span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span> All notes <span class="nav-count" id="all-count">0</span></button>
+        <button class="nav-item" data-view="pinned"><span class="nav-icon">⌑</span> Pinned</button>
+      </nav>
+      <div class="sidebar-label topics-label">TOPICS <button class="add-topic" id="add-topic" title="Add a topic" aria-label="Add a topic">+</button></div>
+      <nav class="nav-list" id="topic-list"></nav>
+      <div class="sidebar-spacer"></div>
+      <div class="storage-card">
+        <div class="storage-icon">◌</div>
+        <div><strong>Your thoughts, yours.</strong><p>Notes are saved in this browser.</p></div>
+      </div>
+      <button class="nav-item export-button" id="export-button"><span class="nav-icon">↥</span> Export your notes</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+      <button class="nav-item import-button" id="import-button"><span class="nav-icon">↧</span> Import backup</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>YOUR SPACE</span><span class="breadcrumb-slash">/</span><strong id="view-title">All notes</strong></div>
+        <div class="top-actions">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search your brain..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="avatar" title="A little space for your thoughts" aria-label="Your space">m</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" id="today-label">A SPACE TO THINK</p>
+          <h1 id="welcome-title">Your mind, <span>uncluttered.</span></h1>
+          <p class="welcome-copy">A home for the ideas you don’t want to lose.</p>
+        </div>
+        <button class="primary-button" id="new-note-button"><span>＋</span> Capture a thought</button>
+      </section>
+
+      <section class="quick-capture" aria-label="Quick capture">
+        <span class="capture-sparkle" aria-hidden="true">✳</span>
+        <input id="quick-capture" type="text" placeholder="A thought, a quote, a tiny idea..." maxlength="180" aria-label="Quick capture a thought">
+        <span class="capture-hint">Press <kbd>↵</kbd> to capture</span>
+      </section>
+
+      <section class="notes-section">
+        <div class="section-heading">
+          <div><h2 id="notes-heading">Recently gathered</h2><p id="notes-subheading">The little things that make up a big picture.</p></div>
+          <div class="view-controls"><button class="sort-button" id="sort-button" title="Change sort order">↕ <span>Newest first</span></button></div>
+        </div>
+        <div class="notes-grid" id="notes-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-illustration">✳</div>
+          <h3 id="empty-title">A fresh page.</h3>
+          <p id="empty-copy">Capture a thought above. Your future self will thank you.</p>
+          <button class="text-button" id="empty-create">Write your first note <span>→</span></button>
+        </div>
+      </section>
+      <footer class="footer-note"><span>✳</span> Keep collecting what makes you curious.</footer>
+    </main>
+  </div>
+
+  <dialog class="note-dialog" id="note-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="note-form">
+      <div class="dialog-top"><span class="dialog-kicker">A THOUGHT FOR LATER</span><button class="icon-button close-dialog" value="cancel" aria-label="Close">×</button></div>
+      <input id="note-title" class="title-input" type="text" placeholder="Give it a name..." maxlength="100" aria-label="Note title">
+      <textarea id="note-body" placeholder="What’s on your mind?\n\nYou can add a link, a quote, or just let the thought wander..." aria-label="Note content" rows="8"></textarea>
+      <div class="dialog-bottom"><label class="tag-field"><span>#</span><input id="note-tags" type="text" placeholder="Add topics, separated by commas" aria-label="Note topics"></label><div class="dialog-actions"><button class="secondary-button close-dialog" value="cancel">Cancel</button><button class="primary-button" id="save-note" value="default">Save thought <span>→</span></button></div></div>
+      <p class="dialog-hint">A small note now can become a big idea later.</p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
